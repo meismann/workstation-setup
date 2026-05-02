@@ -52,6 +52,9 @@ packages=(
 
   # for element-desktop
   apt-transport-https
+
+  # for noevim's telescope plugin
+  ripgrep
 )
 
 # Prereqs for adding repos
@@ -59,7 +62,7 @@ sudo apt update -y && sudo apt install -y gpg wget curl
 
 # Add repo for Albert
 echo 'deb http://download.opensuse.org/repositories/home:/manuelschneid3r/xUbuntu_24.04/ /' | sudo tee /etc/apt/sources.list.d/home:manuelschneid3r.list
-curl -fsSL https://download.opensuse.org/repositories/home:manuelschneid3r/xUbuntu_24.04/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/home_manuelschneid3r.gpg > /dev/null
+curl -fsSL https://download.opensuse.org/repositories/home:manuelschneid3r/xUbuntu_24.04/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/home_manuelschneid3r.gpg >/dev/null
 
 # Add repo for Github client
 # wget -qO - https://apt.packages.shiftkey.dev/gpg.key | gpg --dearmor | sudo tee /usr/share/keyrings/shiftkey-packages.gpg > /dev/null
@@ -67,10 +70,10 @@ curl -fsSL https://download.opensuse.org/repositories/home:manuelschneid3r/xUbun
 
 # Add repo Signal client
 # 1. Install our official public software signing key:
-wget -O- https://updates.signal.org/desktop/apt/keys.asc | gpg --dearmor > signal-desktop-keyring.gpg
-cat signal-desktop-keyring.gpg | sudo tee /usr/share/keyrings/signal-desktop-keyring.gpg > /dev/null
+wget -O- https://updates.signal.org/desktop/apt/keys.asc | gpg --dearmor >signal-desktop-keyring.gpg
+cat signal-desktop-keyring.gpg | sudo tee /usr/share/keyrings/signal-desktop-keyring.gpg >/dev/null
 # 2. Add our repository to your list of repositories:
-echo 'deb [arch=amd64 signed-by=/usr/share/keyrings/signal-desktop-keyring.gpg] https://updates.signal.org/desktop/apt xenial main' |\
+echo 'deb [arch=amd64 signed-by=/usr/share/keyrings/signal-desktop-keyring.gpg] https://updates.signal.org/desktop/apt xenial main' |
   sudo tee /etc/apt/sources.list.d/signal-xenial.list
 
 # Add repo for yt-dlp
@@ -85,20 +88,23 @@ echo "deb [signed-by=/usr/share/keyrings/element-io-archive-keyring.gpg] https:/
 
 # Add repo for mise
 sudo install -dm 755 /etc/apt/keyrings
-wget -qO - https://mise.jdx.dev/gpg-key.pub | gpg --dearmor | sudo tee /etc/apt/keyrings/mise-archive-keyring.gpg 1> /dev/null
+wget -qO - https://mise.jdx.dev/gpg-key.pub | gpg --dearmor | sudo tee /etc/apt/keyrings/mise-archive-keyring.gpg 1>/dev/null
 echo "deb [signed-by=/etc/apt/keyrings/mise-archive-keyring.gpg arch=amd64] https://mise.jdx.dev/deb stable main" | sudo tee /etc/apt/sources.list.d/mise.list
 
 # Now install everything
 sudo apt update
-sudo apt --yes install "${packages[@]}" || { echo 'Software install failed!'; exit 1; }
+sudo apt --yes install "${packages[@]}" || {
+  echo 'Software install failed!'
+  exit 1
+}
 
 # Install Flatpaks
 flatpak install -y \
-	eu.betterbird.Betterbird \
-	org.apache.directory.studio \
-	org.telegram.desktop \
-	md.obsidian.Obsidian \
- 	com.sublimetext.three \
+  eu.betterbird.Betterbird \
+  org.apache.directory.studio \
+  org.telegram.desktop \
+  md.obsidian.Obsidian \
+  com.sublimetext.three
 # 	org.mozilla.Thunderbird
 
 # Install latest Neovim
