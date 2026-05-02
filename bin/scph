@@ -1,8 +1,0 @@
-#!/bin/sh
-
-ping -c 1 'android-c701ac9649fb29ee'
-remote_server=$( [[ $? == 0 ]] && echo 'android-c701ac9649fb29ee' || echo '192.168.43.1')
-
-echo "Connecting to $remote_server"
-
-scp -r -P 2222 "root@$remote_server:/storage/emulated/0/$1" "$2"
