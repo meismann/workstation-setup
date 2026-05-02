@@ -19,7 +19,6 @@ packages=(
   #mysql-server
   # mysql-workbench
   mise
-  neovim
   nodejs
   npm
   #pgadmin3
@@ -101,3 +100,8 @@ flatpak install -y \
 	md.obsidian.Obsidian \
  	com.sublimetext.three \
 # 	org.mozilla.Thunderbird
+
+# Install latest Neovim
+curl -LO https://github.com/neovim/neovim/releases/download/v0.12.2/nvim-linux-x86_64.appimage
+chmod u+x nvim-linux*
+sudo mv nvim-linux-x86_64.appimage /usr/local/bin/nvim
