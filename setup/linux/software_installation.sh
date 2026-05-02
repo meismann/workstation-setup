@@ -55,6 +55,9 @@ packages=(
 
   # for noevim's telescope plugin
   ripgrep
+
+  # for neovim's luarocks plugin
+  lua5.1
 )
 
 # Prereqs for adding repos
