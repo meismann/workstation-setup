@@ -80,7 +80,7 @@ echo 'deb [arch=amd64 signed-by=/usr/share/keyrings/signal-desktop-keyring.gpg] 
   sudo tee /etc/apt/sources.list.d/signal-xenial.list
 
 # Add repo for yt-dlp
-sudo add-apt-repository ppa:tomtomtom/yt-dlp
+sudo add-apt-repository -y ppa:tomtomtom/yt-dlp
 
 # Add repo for grub-customizer
 sudo add-apt-repository -y ppa:danielrichter2007/grub-customizer
