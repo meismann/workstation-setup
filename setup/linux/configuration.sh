@@ -19,4 +19,4 @@ sudo apt --yes install ibus-libpinyin fonts-noto-cjk &&
   gsettings set org.cinnamon.desktop.input-sources sources "[('xkb', 'de+deadtilde'), ('ibus', 'libpinyin')]"
 
 "$(dirname "$0")"/keyboard.sh
-"$(dirname "$0")"/f12_home.sh
+"$(dirname "$0")"/hp_keyboard_patches.sh
