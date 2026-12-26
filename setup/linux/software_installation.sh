@@ -105,7 +105,7 @@ sudo apt --yes install "${packages[@]}" || {
   exit 1
 }
 
-npm install tree-sitter-cli
+sudo npm install -g tree-sitter-cli
 
 # Install Flatpaks
 flatpak install -y \
