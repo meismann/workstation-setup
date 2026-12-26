@@ -21,10 +21,8 @@ formulas=(
 
 apps=(
   alfred
-  balenaetcher
 #  betterbird
   bettertouchtool
-  chromium
   clipy
   firefox
   gimp
