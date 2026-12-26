@@ -72,9 +72,6 @@ echo 'Setting up SSH key …' &&
   echo 'Installing software pack with package manager …' &&
   $WORKSTATION_SETUP_REPO_DIR/setup/$os/software_installation.sh &&
   echo '… done installing software pack with package manager.' &&
-  echo 'Symlinking dotfiles … ' &&
-  $WORKSTATION_SETUP_REPO_DIR/setup/dotfile_symlinks.sh &&
-  echo '… done symlinking dotfiles.' &&
   echo 'Setting up generic command line programmes (non-package-manager) …' &&
   $WORKSTATION_SETUP_REPO_DIR/setup/generic_cmdline.sh &&
   echo '… done setting up generic command line programmes.' &&
