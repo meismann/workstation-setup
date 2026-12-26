@@ -21,8 +21,11 @@ install_basic_mac_packages() {
 
 install_basic_linux_packages() {
   echo 'Installing basic Linux packages…'
-  sudo apt update
-  sudo apt --yes install git xclip curl
+  { sudo apt update && sudo apt --yes install git xclip curl; } ||
+    {
+      echo '… installing basic Linux packages failed.'
+      exit 1
+    }
   # Spam protection
   useremail='softwerk@'
   useremail=$useremail"eismann.cc"
@@ -35,8 +38,7 @@ echo 'Switching from Zsh to Bash…' &&
   chsh -s /bin/bash &&
   echo '… done switching to Bash.'
 
-uname_out=(uname -s)
-case $($uname_out) in
+case $(uname -s) in
 Linux*)
   os=linux
   install_basic_linux_packages
@@ -46,7 +48,7 @@ Darwin*)
   install_basic_mac_packages
   ;;
 *)
-  echo "OS $(uname_out) unknown, exit."
+  echo "OS $(uname -s) unknown, exit."
   exit 1
   ;;
 esac
@@ -56,10 +58,10 @@ mkdir -p $WERKBANK_DIR
 if [[ ! -d $WORKSTATION_SETUP_REPO_DIR ]]; then
   git clone $WORKSTATION_SETUP_REPO_HTTPS_URL $WORKSTATION_SETUP_REPO_DIR ||
     {
-      echo 'Cloning dotfiles failed!'; exit 1
+      echo 'Cloning workstation-setup failed!'; exit 1
     }
 else
-  cd $WORKSTATION_SETUP_REPO_DIR # && git pull || echo 'Pulling dotfiles failed!' && exit 1
+  cd $WORKSTATION_SETUP_REPO_DIR # && git pull || echo 'Pulling workstation-setup failed!' && exit 1
 fi
 
 echo 'Setting up SSH key …' &&
