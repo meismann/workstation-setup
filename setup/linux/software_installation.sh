@@ -12,7 +12,6 @@ packages=(
   git
   gitg
   github-desktop
-  gnome-shell-extension-manager
   gnome-snapshot
   grub-customizer
   keepassxc
