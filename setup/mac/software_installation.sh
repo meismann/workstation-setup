@@ -1,3 +1,5 @@
+#!/bin/bash
+
 formulas=(
   ag
   borgbackup

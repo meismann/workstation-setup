@@ -1,3 +1,5 @@
+#!/bin/bash
+
 # Add Docker's official GPG key:
 sudo apt update
 sudo apt install ca-certificates curl uidmap

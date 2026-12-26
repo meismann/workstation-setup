@@ -1,3 +1,5 @@
+#!/bin/bash
+
 PRIVATE_KEY_FILE=$HOME/.ssh/id_rsa
 PUBLIC_KEY_FILE=$PRIVATE_KEY_FILE.pub
 

@@ -1,3 +1,5 @@
+#!/bin/bash
+
 repo_dir=$( cd "$( dirname "${BASH_SOURCE[0]}" )" && git rev-parse --show-toplevel )
 
 echo 'Installing Ubuntu fonts …' \
