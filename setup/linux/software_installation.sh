@@ -25,6 +25,7 @@ packages=(
   #pgadmin3
   #postgresql
   silversearcher-ag
+  stow
   synaptic
   ttf-mscorefonts-installer
   tree

@@ -5,8 +5,8 @@
 # 1. Home shares the F12 key and needs Fn while Fn-Lock favours the function
 #    keys. Swap the two, so that F12 alone is Home and Fn+F12 is F12. F1 to F11
 #    stay as they are.
-# 2. Tap Insert, then F12, to get a real F12 (developer tools in Firefox).
-#    Insert keeps working as the Compose key. Needs keyd.
+# 2. Hold Insert and press F12 to get a real F12 (developer tools in Firefox).
+#    Tapping Insert alone is still the Compose key. Needs keyd.
 #
 # Should keyd ever lock up the keyboard: Backspace+Escape+Enter stops it.
 
@@ -34,7 +34,7 @@ sudo tee /etc/keyd/default.conf >/dev/null <<'KEYD' || exit 1
 0001:0001
 
 [main]
-insert = oneshotm(einfg, insert)
+insert = overload(einfg, insert)
 
 [einfg]
 home = f12
