@@ -115,7 +115,7 @@ flatpak install -y \
   com.sublimetext.three
 # 	org.mozilla.Thunderbird
 
-# Install latest Neovim
-curl -LO https://github.com/neovim/neovim/releases/download/v0.12.2/nvim-linux-x86_64.appimage
-chmod u+x nvim-linux*
-sudo mv nvim-linux-x86_64.appimage /usr/local/bin/nvim
+# Neovim is installed by hand for now: the package sources lag behind and there is
+# no vendor repository with the current release. To install it:
+# curl -fL https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.appimage -o /tmp/nvim &&
+#   sudo install -m 755 /tmp/nvim /usr/local/bin/nvim
