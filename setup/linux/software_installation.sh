@@ -111,8 +111,7 @@ flatpak install -y \
   eu.betterbird.Betterbird \
   org.apache.directory.studio \
   org.telegram.desktop \
-  md.obsidian.Obsidian \
-  com.sublimetext.three
+  md.obsidian.Obsidian
 # 	org.mozilla.Thunderbird
 
 # Neovim is installed by hand for now: the package sources lag behind and there is
